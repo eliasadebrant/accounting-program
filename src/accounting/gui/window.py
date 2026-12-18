@@ -12,13 +12,16 @@ from accounting.services.auth import AuthenticationService
 class MainWindow(QMainWindow):
     """Coordinate the account pages and authenticated workspace."""
 
-    def __init__(self, auth: AuthenticationService) -> None:
+    def __init__(self, auth: AuthenticationService, 
+                    dev_mode: bool = True) -> None:
         super().__init__()
         self.auth = auth
-        self.setWindowTitle("Accounting")
+        self.setWindowTitle("Accounting Software")
         self.resize(1100, 720)
         self.stack = QStackedWidget()
+        
         self.setCentralWidget(self.stack)
+
         self.login = LoginPage()
         self.registration = RegistrationPage()
         self.workspace = Workspace()
@@ -30,6 +33,13 @@ class MainWindow(QMainWindow):
         self.registration.form.switch.clicked.connect(self._show_login)
         self.workspace.logout.clicked.connect(self._logout)
         self.login.form.username.setFocus()
+
+        #Temporary for development
+        if dev_mode:
+            user = self.auth.login_developer()
+            self.workspace.show_dashboard(user.name)
+            self.stack.setCurrentWidget(self.workspace)
+
 
     def _show_registration(self) -> None:
         self.login.form.clear()
@@ -74,9 +84,12 @@ class MainWindow(QMainWindow):
             return
         form.clear()
         self.workspace.show_dashboard(user.name)
+        self.workspace.dashboard.show_history(self.auth._users.history(user.id))
         self.stack.setCurrentWidget(self.workspace)
 
     def _logout(self) -> None:
         self.auth.logout()
         self.workspace.dashboard.welcome.clear()
         self._show_login()
+
+    

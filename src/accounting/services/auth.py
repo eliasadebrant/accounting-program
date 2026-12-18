@@ -41,3 +41,17 @@ class AuthenticationService:
 
     def logout(self) -> None:
         self._current_user = None
+
+    def login_developer(self) -> User:
+        username = "developer"
+        password = "local-dev-password"
+
+        if self._users.credentials(username) is None:
+            self.register(username, "Developer", password)
+
+        user = self.login(username, password)
+
+        if user is None:
+            raise RuntimeError("Developer login failed.")
+
+        return user

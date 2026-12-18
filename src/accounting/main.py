@@ -28,7 +28,8 @@ def main() -> int:
         app.setStyleSheet(style.read_text(encoding="utf-8"))
         with closing(connect(Path(directory) / "accounting.sqlite3")) as db:
             initialize(db)
-            window = MainWindow(AuthenticationService(UserRepository(db)))
+            window = MainWindow(AuthenticationService(UserRepository(db)), 
+                                dev_mode="--dev" in sys.argv)
             window.show()
             return app.exec()
     except (OSError, sqlite3.Error) as error:
