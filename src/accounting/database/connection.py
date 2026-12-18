@@ -25,3 +25,11 @@ def initialize(connection: sqlite3.Connection) -> None:
                 password_hash TEXT NOT NULL
             )
         """)
+        connection.execute("""
+            CREATE TABLE IF NOT EXISTS user_history (
+                id INTEGER PRIMARY KEY,
+                user_id INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+                occurred_at TEXT NOT NULL,
+                action TEXT NOT NULL
+            )
+        """)
