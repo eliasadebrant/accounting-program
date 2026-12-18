@@ -1,0 +1,15 @@
+{
+    "totalUsers": 1,
+    "users": [
+        {
+            "username": "eliasadebrant",
+            "password": "eliasl\u00f6senord",
+            "name": "Elias Adebrant"
+        },
+        {
+            "username": "alfonspeterson",
+            "password": "alfonsl\u00f6senord",
+            "name": "Alfons Peterson"
+        }
+    ]
+}
