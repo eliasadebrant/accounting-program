@@ -1,6 +1,12 @@
 from user import User
 import json
 
+def run_execution():
+    print("running the program...")
+    return
+
+
+
 
 def ask(question, poss_answers):
     print(question)
@@ -27,8 +33,8 @@ def login():
     for user in users:
         if user["username"] == username and user["password"] == password:
             print("Loggin in as " + user["name"])
-            return True
-    return False
+            return User(username, password, user["name"])
+    return None
         
     
 
@@ -54,26 +60,31 @@ def create_user():
     
     with open("userdata.json", "w") as file:
             json.dump(data, file, indent=4)
-    return
+    return act_user
 
 
+def entrance():
+    choice = ask("Do you want to log in or sign up?", ["Log in", "Sign up"])
+    if choice == "1":
+        user = login()
+        if(type(user) == User): 
+            print("you are logged in!")
+            run_execution()
+        else:
+            print("Unsuccessful login. Try again or create an account.")
+            entrance()
+
+
+    elif choice == "2":
+        user =create_user()
     
 
 
 
 def main():
     print("----- FREE AND SIMPLE ACCOUNTING SOFTWARE ------")
-    choice = ask("Do you want to log in or sign up?", ["Log in", "Sign up"])
-    if choice == "1":
-        if(login()): 
-            print("you are logged in")
-        else:
-            print("Unsuccessful login. Try again or create an account.")
-            main()
-
-
-    elif choice == "2":
-        create_user()
+    entrance()
+    
     
     
     return

@@ -4,12 +4,14 @@
         {
             "username": "eliasadebrant",
             "password": "eliasl\u00f6senord",
-            "name": "Elias Adebrant"
+            "name": "Elias Adebrant",
+            "history": []
         },
         {
             "username": "alfonspeterson",
             "password": "alfonsl\u00f6senord",
-            "name": "Alfons Peterson"
+            "name": "Alfons Peterson",
+            "history": []
         }
     ]
 }
