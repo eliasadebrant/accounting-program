@@ -1,11 +1,6 @@
 from user import User
 import json
-
-def run_execution():
-    print("running the program...")
-    return
-
-
+from gui_module.window import run_window
 
 
 def ask(question, poss_answers):
@@ -66,24 +61,37 @@ def create_user():
 def entrance():
     choice = ask("Do you want to log in or sign up?", ["Log in", "Sign up"])
     if choice == "1":
-        user = login()
+        try:
+            user = login()
+        except:
+            raise ValueError("Couldnt login!")
         if(type(user) == User): 
             print("you are logged in!")
-            run_execution()
+            run_window(user)
         else:
             print("Unsuccessful login. Try again or create an account.")
             entrance()
 
 
     elif choice == "2":
-        user =create_user()
+        try:
+            user =create_user()
+        except:
+            raise ValueError("Couldnt create a user!")
+        print("user created! Now, move to the login page!")
+        entrance()
+    else:
+        raise ValueError("Input value not expected")
+        
     
 
 
 
 def main():
     print("----- FREE AND SIMPLE ACCOUNTING SOFTWARE ------")
-    entrance()
+    run_window(User("eliasadebrant", "eliasl\u00f6senord", "Elias Adebrant",))
+    #entrance works, add later
+    #entrance()
     
     
     
